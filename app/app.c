@@ -1,8 +1,10 @@
-#include "file_receiver.h"
+#include "rfcomm_chat.h"
 
-#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 int main(int argc, char **argv) {
-  unsigned long channel = argc > 1 ? strtoul(argv[1], NULL, 10) : 1;
-  return run_rfcomm_file_server(channel, argc > 2 ? argv[2] : "received.bin");
+  if (argc >= 2 && strcmp(argv[1], "server") == 0) return run_chat_server(argc > 2 ? strtoul(argv[2], NULL, 10) : 1);
+  if (argc == 3 && strcmp(argv[1], "client") == 0) return run_chat_client(argv[2]);
+  puts("Usage: bluetooth_variant7 server [channel] | bluetooth_variant7 client AA:BB:CC:DD:EE:FF");
+  return 1;
 }
