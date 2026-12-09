@@ -1,3 +1,3 @@
-add_executable(bluetooth_variant2 app.c)
-target_compile_features(bluetooth_variant2 PRIVATE c_std_17)
-target_link_libraries(bluetooth_variant2 PRIVATE file_receiver)
+add_executable(bluetooth_variant3 app.cpp)
+target_compile_features(bluetooth_variant3 PRIVATE cxx_std_20)
+target_link_libraries(bluetooth_variant3 PRIVATE ble_scanner)
