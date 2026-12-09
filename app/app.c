@@ -1,10 +1,14 @@
-#include "rfcomm_chat.h"
+#include "gatt_transfer.h"
 
-#include <stdlib.h>
-#include <string.h>
-int main(int argc, char **argv) {
-  if (argc >= 2 && strcmp(argv[1], "server") == 0) return run_chat_server(argc > 2 ? strtoul(argv[2], NULL, 10) : 1);
-  if (argc == 3 && strcmp(argv[1], "client") == 0) return run_chat_client(argv[2]);
-  puts("Usage: bluetooth_variant7 server [channel] | bluetooth_variant7 client AA:BB:CC:DD:EE:FF");
+#include <stdio.h>
+
+static int unavailable_write(const void *data, size_t size, void *context) {
+  (void)data; (void)size; (void)context;
+  puts("Connect this protocol core to a Windows GATT WriteWithoutResponseAsync characteristic.");
   return 1;
+}
+static int unavailable_ack(uint32_t *offset, uint32_t *crc, void *context) { (void)offset; (void)crc; (void)context; return 1; }
+int main(int argc, char **argv) {
+  if (argc != 2) { puts("Usage: bluetooth_variant8 file-to-send"); return 1; }
+  return transfer_file_over_gatt(argv[1], 247, unavailable_write, unavailable_ack, NULL);
 }

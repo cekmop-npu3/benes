@@ -1,3 +1,3 @@
-add_executable(bluetooth_variant7 app.c)
-target_compile_features(bluetooth_variant7 PRIVATE c_std_17)
-target_link_libraries(bluetooth_variant7 PRIVATE rfcomm_chat)
+add_executable(bluetooth_variant8 app.c)
+target_compile_features(bluetooth_variant8 PRIVATE c_std_17)
+target_link_libraries(bluetooth_variant8 PRIVATE gatt_transfer)
