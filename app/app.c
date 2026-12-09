@@ -1,12 +1,8 @@
-#include "classic_scanner.h"
-#include "spp_client.h"
+#include "file_receiver.h"
 
 #include <stdio.h>
-#include <string.h>
-
+#include <stdlib.h>
 int main(int argc, char **argv) {
-  if (argc == 1 || strcmp(argv[1], "scan") == 0) return scan_classic_devices();
-  if (argc == 4 && strcmp(argv[1], "send") == 0) return send_spp_message(argv[2], argv[3]);
-  puts("Usage:\n  bluetooth_variant1 scan\n  bluetooth_variant1 send AA:BB:CC:DD:EE:FF \"text\"");
-  return 1;
+  unsigned long channel = argc > 1 ? strtoul(argv[1], NULL, 10) : 1;
+  return run_rfcomm_file_server(channel, argc > 2 ? argv[2] : "received.bin");
 }
