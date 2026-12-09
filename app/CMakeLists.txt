@@ -1,0 +1,3 @@
+add_executable(bluetooth_variant1 app.c)
+target_compile_features(bluetooth_variant1 PRIVATE c_std_17)
+target_link_libraries(bluetooth_variant1 PRIVATE scanner spp_client)
